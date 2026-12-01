@@ -187,5 +187,5 @@ wazuh-triage written by Claude at 04:00, OPNsense ntpd synced (stratum 2) and li
 - `MikroTik & Service Configs/pre-edge-fw.rsc`, `phase0-runtime.txt`: pre-cutover state
 - `MikroTik & Service Configs/edge-fw-cutover.rsc`, `edge-fw-rollback.rsc` (rollback copy also on the router)
 - `MikroTik & Service Configs/edge-fw-ipv6.rsc`, `edge-fw-ipv6-rollback.rsc`
-- `MikroTik & Service Configs/config-OPNsense.internal-*.xml`: backups at 05:46, 06:46, 09:14, 10:06 and **10:10 UTC (current)**
+- `pve:/root/opnsense-backups/config-OPNsense.internal-*.xml`: backups at 05:46 (pre-change baseline) and **10:10 UTC (current)**, root-only on pve since 2026-11-29 (they hold the certificate private key, root password hash and SSH key; the 06:46, 09:14 and 10:06 mid-window snapshots were deleted)
 - `Scripts - PIBOX & Agent Setup/fw-edge-usb-bridge-install.sh`: udev re-attach installer

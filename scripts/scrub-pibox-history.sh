@@ -10,7 +10,7 @@
 # then force-pushes. The real-data blob never appears in the new history.
 #
 # HOW TO RUN (Git Bash):
-#     cd "/c/Users/labadmin/Nextcloud/Documents/.claude workspace"
+#     cd "/c/Users/labadmin/Nextcloud/Documents/claude workspace/Scripts - PIBOX & Agent Setup"
 #     bash scrub-pibox-history.sh
 #
 # Your browser GitHub login (Git Credential Manager) supplies the push credentials.

@@ -168,7 +168,7 @@ add chain=forward action=drop in-interface=bridge25 log=yes log-prefix=ISO25-6 c
 # RB5009, which is covered by: IoT25 input drops (v4/v6), vlan25cap in the IOT list (excluded from
 # MAC-server/MAC-winbox via MGMT-L2 and from discovery), and RoMON forbid on vlan25cap.
 
-# ==== 2026-10-26 (5): VLAN 25 extended to AG03 (RB750Gr3 hEX, 192.168.99.6) via router ether3 + Asus ====
+# ==== 2026-10-26 (5): VLAN 25 extended to AG03 (hEX S, 192.168.99.6) via router ether3 + Asus ====
 # AG03 (Safe Mode, committed; switch backup backup-pre-iot25-fabric.rsc). Uplink only for now, per the admin.
 /interface bridge vlan add bridge=AG03_Bridge vlan-ids=25 tagged=ether1 comment="IoT25: trunk only, CPU (bridge) intentionally NOT a member; add access ports here"
 # No vlan25 interface / DHCP client / IP created on AG03 -- same posture as AG01/AG02.
