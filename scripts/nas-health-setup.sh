@@ -176,7 +176,7 @@ usermod -p '*' agent
 # OMV only lets members of _ssh (and root) log in over SSH
 getent group _ssh >/dev/null && usermod -aG _ssh agent
 mkdir -p /home/agent/.ssh
-echo 'command="cat /var/lib/nas-health/status.txt",restrict ssh-ed25519 AAAA...REPLACE_WITH_YOUR_PUBLIC_KEY agent@claude-noc-lxc' > /home/agent/.ssh/authorized_keys
+echo 'command="cat /var/lib/nas-health/status.txt",restrict ssh-ed25519 AAAA...REPLACE_WITH_YOUR_PUBLIC_KEY agent@agent-box' > /home/agent/.ssh/authorized_keys
 chown root:root /home/agent/.ssh /home/agent/.ssh/authorized_keys
 chmod 755 /home/agent/.ssh
 chmod 644 /home/agent/.ssh/authorized_keys
@@ -193,7 +193,7 @@ location = /nas-health.json {
     add_header Cache-Control "no-store" always;
 }
 NGINX
-grep -q 'openmediavault-webgui.d' /etc/nginx/sites-enabled/openmediavault-webgui || echo "WARNING: OMV's nginx site doesn't include openmediavault-webgui.d -- tell Claude"
+grep -q 'openmediavault-webgui.d' /etc/nginx/sites-enabled/openmediavault-webgui || echo "WARNING: OMV's nginx site doesn't include openmediavault-webgui.d -- tell the agent"
 nginx -t && systemctl reload nginx
 
 NAS_HEALTH_JSON=/var/lib/nas-health/status.json /usr/local/sbin/nas-health > /var/lib/nas-health/status.new 2>&1; chmod 644 /var/lib/nas-health/status.new; mv -f /var/lib/nas-health/status.new /var/lib/nas-health/status.txt
