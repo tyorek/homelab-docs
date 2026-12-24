@@ -245,9 +245,9 @@ The DMZ boxes are physically on R2's switch ports; their L3 now lives on R1. On 
 - **Technitium (buauth) forwarders:** verify they're **IPs, not hostnames** (per your postmortem) —
   bunodes + ns1/ns2 GCP. Update if any point at old `10.20.10.x`.
 - **NPM:** its proxy-host backends and the public 80/443 forward now resolve on R1's side; confirm
-  each backend IP is reachable from NPM's new home. Re-run `zammad-deployment.md` sanity if needed.
+  each backend IP is reachable from NPM's new home. Re-run the NPM sanity checks if needed.
 - **DNS records (Technitium/split-horizon):** update any A/AAAA that point at `10.20.10.x`
-  (e.g. `nextcloud.example.com`, `zammad.home.arpa`) to the new/kept DMZ IPs, then
+  (e.g. `nextcloud.example.com`) to the new/kept DMZ IPs, then
   **flush client caches** — remember the stale-cache incident.
 
 ---
